@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d151c">
+<title>Капитал — калькулятор распределения</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#0d151c;--surface:#15232c;--surface2:#1c2d37;--line:rgba(190,220,216,.12);--text:#f2f7f6;--muted:#91a5a9;--mint:#72e0c0;--mint-dark:#0b2a22;--amber:#f2c477;--red:#ff8c91;--shadow:0 12px 32px rgba(0,0,0,.18)}
+*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at 90% -10%,rgba(62,189,157,.13),transparent 38%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}.wrap{max-width:520px;margin:0 auto}.top{display:flex;align-items:center;gap:11px;margin:5px 2px 25px}.logo{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#8af0cf,#36a98e);color:#08231d;display:grid;place-items:center;font-size:23px;font-weight:900;box-shadow:0 7px 22px rgba(74,208,169,.18)}.brand{font-size:18px;font-weight:850;letter-spacing:.08em}.tagline{font-size:11px;color:var(--muted);margin-top:3px}.eyebrow{font-size:10px;letter-spacing:.14em;color:var(--mint);font-weight:800;text-transform:uppercase}h1{font-size:27px;line-height:1.13;letter-spacing:-.8px;margin:8px 0}.intro{font-size:13px;color:var(--muted);line-height:1.5;margin:0 0 19px}.card{background:linear-gradient(155deg,rgba(26,42,52,.97),rgba(18,30,39,.98));border:1px solid var(--line);border-radius:22px;padding:17px;margin:13px 0;box-shadow:var(--shadow)}.amount-card{background:radial-gradient(circle at 100% 0,rgba(114,224,192,.15),transparent 44%),linear-gradient(145deg,#1c3438,#172832 68%,#17242d);border-color:rgba(114,224,192,.2);padding:19px}.label{display:block;color:var(--muted);font-size:12px;margin-bottom:9px}.amount-input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font:800 clamp(30px,8vw,39px) -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-1.2px;padding:3px 0;font-variant-numeric:tabular-nums;min-width:0}.amount-input::placeholder{color:#60757b}.currency{font-size:13px;color:var(--muted);margin-top:4px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}h2{font-size:17px;letter-spacing:-.25px;margin:0}.status{font-size:10px;font-weight:750;color:var(--mint);background:rgba(114,224,192,.11);padding:6px 9px;border-radius:99px;white-space:nowrap}.status.bad{color:var(--amber);background:rgba(242,196,119,.12)}.category{padding:13px 0;border-bottom:1px solid var(--line)}.category:last-child{border-bottom:0;padding-bottom:1px}.cat-line{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}.cat-name{font-size:13px;color:#e5efed;min-width:0;overflow-wrap:anywhere}.cat-value{font-size:15px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.track{height:6px;background:#2b3c44;border-radius:99px;overflow:hidden}.bar{height:100%;border-radius:99px;background:var(--mint)}.cat-meta{font-size:11px;color:var(--muted);margin-top:6px}.total-line{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:14px;margin-top:15px}.total-label{font-size:13px;color:var(--muted)}.total-value{font-size:20px;font-weight:850;font-variant-numeric:tabular-nums}.btn{width:100%;border:0;border-radius:14px;padding:14px 15px;font-size:14px;font-weight:800;cursor:pointer;margin-top:10px}.primary{background:linear-gradient(135deg,#83edca,#4fc5a3);color:#09241d;box-shadow:0 7px 20px rgba(72,194,158,.15)}.secondary{background:#20323c;color:var(--text);border:1px solid var(--line)}.btn:active{transform:scale(.99)}details{margin-top:17px}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;padding:15px 3px;color:#dce8e5;font-size:13px;font-weight:750}summary::-webkit-details-marker{display:none}.chevron{color:var(--muted);font-size:17px;transition:transform .15s}details[open] .chevron{transform:rotate(180deg)}.settings{border-top:1px solid var(--line);padding-top:8px}.editor-row{display:grid;grid-template-columns:minmax(0,1fr) 76px 34px;gap:7px;align-items:center;margin:9px 0}.editor-row input{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;background:#101b23;color:var(--text);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:11px 9px;outline:none}.editor-row input:focus{border-color:rgba(114,224,192,.65)}.editor-row .pct{text-align:center}.remove{height:38px;border:1px solid rgba(255,140,145,.2);border-radius:10px;background:rgba(255,140,145,.08);color:var(--red);font-size:18px}.editor-actions{display:flex;gap:8px;margin-top:12px}.editor-actions button{flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 8px;background:#20323c;color:var(--text);font-size:12px;font-weight:700}.editor-actions .reset{color:var(--muted);background:transparent}.sumline{display:flex;justify-content:space-between;align-items:center;padding:12px 2px 2px;margin-top:9px;border-top:1px solid var(--line);font-size:12px}.sumline strong{font-variant-numeric:tabular-nums}.hint{font-size:11px;line-height:1.5;color:var(--muted);margin:11px 2px 2px}.footer{text-align:center;color:#61777d;font-size:10px;letter-spacing:.1em;margin:24px 0 3px}.empty{padding:16px 8px;text-align:center;color:var(--muted);font-size:13px;line-height:1.5}.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#e5fff5;color:#08231d;padding:11px 16px;border-radius:12px;font-size:13px;font-weight:750;box-shadow:var(--shadow);transition:.2s;z-index:5;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="logo">₽</div><div><div class="brand">КАПИТАЛ</div><div class="tagline">Просто распределяй деньги с умом</div></div></header>
+<main>
+<div class="eyebrow">ТВОИ ДЕНЬГИ — ТВОИ ПРАВИЛА</div>
+<h1>Распредели поступление</h1>
+<p class="intro">Введи сумму ЗП, аванса или любого другого поступления. Остальное Капитал посчитает сам.</p>
+<section class="card amount-card">
+<label class="label" for="amount">Сумма поступления</label>
+<input id="amount" class="amount-input" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="Например, 102 000,55" value="50 000">
+<div class="currency">Российские рубли · ₽</div>
+</section>
+<section class="card">
+<div class="section-head"><h2>Твоё распределение</h2><span class="status" id="status">100% распределено</span></div>
+<div id="results" aria-live="polite"></div>
+<div class="total-line"><span class="total-label">Итого распределено</span><strong class="total-value" id="total">50 000,00 ₽</strong></div>
+</section>
+<button class="btn primary" id="share" type="button">Поделиться расчётом</button>
+<button class="btn secondary" id="copy" type="button">Скопировать распределение</button>
+<details id="settings">
+<summary><span>Настроить категории и проценты</span><span class="chevron">⌄</span></summary>
+<div class="settings">
+<div id="editorRows"></div>
+<div class="sumline"><span>Сумма процентов</span><strong id="percentSum">100%</strong></div>
+<div class="hint" id="percentHint">Чтобы расчёт был точным, сумма процентов должна составлять 100%.</div>
+<div class="editor-actions"><button id="addCategory" type="button">＋ Категория</button><button class="reset" id="reset" type="button">Сбросить настройки</button></div>
+<p class="hint">Настройки сохраняются только на этом устройстве. Суммы поступлений и результаты расчётов нигде не сохраняются.</p>
+</div>
+</details>
+</main>
+<footer class="footer">КАПИТАЛ · ПРОСТО. ПОНЯТНО. ПО ДЕЛУ.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const tg=window.Telegram?.WebApp;
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#0d151c');tg.setBackgroundColor('#0d151c')}catch(e){}}
+const STORAGE_KEY='kapital_categories_v2';
+const defaults=[
+ {name:'Обязательные расходы',pct:40,color:'#8ebcff'},
+ {name:'Повседневные расходы',pct:25,color:'#72e0c0'},
+ {name:'Накопления',pct:20,color:'#b8a0ff'},
+ {name:'Развлечения',pct:10,color:'#f2c477'},
+ {name:'Резерв',pct:5,color:'#91a5a9'}
+];
+const palette=['#8ebcff','#72e0c0','#b8a0ff','#f2c477','#91a5a9','#ff9fb2','#62c6d4','#c2ad78','#e69ac4','#9bc78c'];
+const $=id=>document.getElementById(id);
+const amountInput=$('amount');
+let categories=loadCategories();
+let toastTimer;
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function loadCategories(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);if(Array.isArray(parsed)&&parsed.length>0&&parsed.length<=20&&parsed.every(c=>c&&typeof c.name==='string'&&Number.isFinite(Number(c.pct))&&Number(c.pct)>=0&&Number(c.pct)<=100)){return parsed.map((c,i)=>({name:c.name.slice(0,32),pct:Number(c.pct),color:c.color||palette[i%palette.length]}));}}}catch(e){}return defaults.map(c=>({...c}));}
+function saveCategories(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(categories));return true;}catch(e){showToast('Не удалось сохранить настройки');return false;}}
+function cleanMoneyInput(value){let s=String(value??'').replace(/[\s\u00a0\u202f]/g,'').replace(/[₽]/g,'').replace(/[^0-9.,]/g,'');const sepIndex=Math.max(s.lastIndexOf(','),s.lastIndexOf('.'));if(sepIndex>=0){const integer=s.slice(0,sepIndex).replace(/[.,]/g,'');const fraction=s.slice(sepIndex+1).replace(/[.,]/g,'').slice(0,2);return {normalized:integer+','+fraction,integer,fraction,hasSeparator:true,trailing:s.length===sepIndex+1};}return {normalized:s.replace(/[.,]/g,''),integer:s.replace(/[.,]/g,''),fraction:'',hasSeparator:false,trailing:false};}
+function groupDigits(s){return s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+function formatInputLive(input){const old=input.value,caret=input.selectionStart??old.length,before=old.slice(0,caret);const digitsBefore=(before.match(/\d/g)||[]).length;const hadSeparator=/[.,]/.test(before);const parsed=cleanMoneyInput(old);const integer=parsed.integer.replace(/^0+(?=\d)/,'');const grouped=integer===''?'':groupDigits(integer);const next=parsed.hasSeparator?(grouped||'0')+','+parsed.fraction:grouped;input.value=next;let pos=0,count=0;while(pos<next.length&&count<digitsBefore){if(/\d/.test(next[pos]))count++;pos++;}if(hadSeparator&&parsed.hasSeparator){const sep=next.indexOf(',');if(digitsBefore>=parsed.integer.length)pos=Math.max(pos,sep+1);}input.setSelectionRange(pos,pos);}
+function parseCents(value){const p=cleanMoneyInput(value);if(!p.integer&&!p.fraction)return 0;const whole=BigInt(p.integer||'0');const cents=BigInt((p.fraction+'00').slice(0,2));const total=whole*100n+cents;return total>BigInt(Number.MAX_SAFE_INTEGER)?null:Number(total);}
+function formatCents(cents){const n=Number(cents||0);const whole=Math.floor(n/100);const fraction=String(n%100).padStart(2,'0');return groupDigits(String(whole))+','+fraction+' ₽';}
+function percentTotal(){return categories.reduce((sum,c)=>sum+c.pct,0);}
+function isValid(){return categories.length>0&&categories.every(c=>c.name.trim()&&Number.isFinite(c.pct)&&c.pct>=0&&c.pct<=100)&&Math.abs(percentTotal()-100)<0.000001;}
+function allocate(totalCents){const denominator=10000n;const total=BigInt(totalCents);const rows=categories.map((c,index)=>{const scaled=BigInt(Math.round(c.pct*100));const numerator=total*scaled;return {index,name:c.name,pct:c.pct,color:c.color,cents:Number(numerator/denominator),remainder:Number(numerator%denominator)};});let remaining=totalCents-rows.reduce((s,r)=>s+r.cents,0);const order=[...rows].sort((a,b)=>b.remainder-a.remainder||a.index-b.index);for(let i=0;i<remaining&&i<order.length;i++)order[i].cents++;return rows;}
+function render(){const cents=parseCents(amountInput.value);const ok=isValid();$('status').textContent=ok?'100% распределено':percentTotal().toLocaleString('ru-RU',{maximumFractionDigits:2})+'% задано';$('status').classList.toggle('bad',!ok);if(cents===null){$('results').innerHTML='<div class="empty">Слишком большая сумма. Укажи значение поменьше.</div>';$('total').textContent='—';return;}if(!ok){$('results').innerHTML='<div class="empty">Настрой проценты так, чтобы в сумме получилось ровно 100%.</div>';$('total').textContent=formatCents(cents);return;}const rows=allocate(cents);$('results').innerHTML=rows.map(r=>`<div class="category"><div class="cat-line"><span class="cat-name">${escapeHtml(r.name)} <span style="color:var(--muted)">(${r.pct.toLocaleString('ru-RU')}%)</span></span><strong class="cat-value">${formatCents(r.cents)}</strong></div><div class="track"><div class="bar" style="width:${Math.max(0,Math.min(100,r.pct))}%;background:${r.color}"></div></div></div>`).join('');$('total').textContent=formatCents(rows.reduce((s,r)=>s+r.cents,0));}
+function renderEditor(){ $('editorRows').innerHTML=categories.map((c,i)=>`<div class="editor-row" data-index="${i}"><input class="cat-name" type="text" maxlength="32" aria-label="Название категории" value="${escapeHtml(c.name)}"><input class="pct" type="text" inputmode="decimal" aria-label="Процент категории" value="${String(c.pct).replace('.',',')}"><button class="remove" type="button" data-remove="${i}" aria-label="Удалить категорию">×</button></div>`).join('');updatePercentStatus();}
+function updatePercentStatus(){const sum=percentTotal(),ok=isValid();$('percentSum').textContent=sum.toLocaleString('ru-RU',{maximumFractionDigits:2})+'%';$('percentHint').textContent=ok?'Отлично! Все 100% распределены.':'Сейчас '+(sum<100?'не хватает '+(100-sum).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%.':'сумма превышает 100% на '+(sum-100).toLocaleString('ru-RU',{maximumFractionDigits:2})+'%.');$('percentHint').style.color=ok?'var(--mint)':'var(--amber)';}
+function showToast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900);}
+function buildShareText(){const cents=parseCents(amountInput.value);if(cents===null||cents<=0){showToast('Сначала введи сумму поступления');return null;}if(!isValid()){showToast('Проверь сумму процентов');return null;}const rows=allocate(cents);return 'Моё распределение в «Капитале»\nПоступление: '+formatCents(cents)+'\n\n'+rows.map(r=>r.name+' — '+formatCents(r.cents)+' ('+r.pct+'%)').join('\n')+'\n\nИтого: '+formatCents(cents);}
+async function copyText(text){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();const copied=document.execCommand('copy');area.remove();if(!copied)throw new Error('copy failed');}showToast('Расчёт скопирован');}catch(e){showToast('Не удалось скопировать расчёт');}}
+amountInput.addEventListener('input',()=>{formatInputLive(amountInput);render();});
+amountInput.addEventListener('blur',()=>{const p=cleanMoneyInput(amountInput.value);const integer=p.integer.replace(/^0+(?=\d)/,'')||'0';amountInput.value=groupDigits(integer)+(p.fraction.length?','+p.fraction:'');render();});
+$('editorRows').addEventListener('change',e=>{const row=e.target.closest('.editor-row');if(!row)return;const index=Number(row.dataset.index);if(!categories[index])return;if(e.target.classList.contains('cat-name'))categories[index].name=e.target.value.trim().slice(0,32)||'Новая категория';if(e.target.classList.contains('pct')){const value=Number(String(e.target.value).replace(',','.'));categories[index].pct=Number.isFinite(value)?Math.max(0,Math.min(100,value)):0;}saveCategories();renderEditor();render();});
+$('editorRows').addEventListener('click',e=>{const button=e.target.closest('[data-remove]');if(!button)return;if(categories.length===1){showToast('Нужна хотя бы одна категория');return;}categories.splice(Number(button.dataset.remove),1);saveCategories();renderEditor();render();});
+$('addCategory').addEventListener('click',()=>{if(categories.length>=20){showToast('Максимум 20 категорий');return;}categories.push({name:'Новая категория',pct:0,color:palette[categories.length%palette.length]});saveCategories();renderEditor();render();const input=$('editorRows').querySelector('.editor-row:last-child .cat-name');input?.focus();input?.select();});
+$('reset').addEventListener('click',()=>{categories=defaults.map(c=>({...c}));saveCategories();renderEditor();render();showToast('Стандартные категории восстановлены');});
+$('copy').addEventListener('click',()=>{const text=buildShareText();if(text)copyText(text);});
+$('share').addEventListener('click',()=>{const text=buildShareText();if(!text)return;const url='https://t.me/share/url?url=&text='+encodeURIComponent(text);if(tg?.openTelegramLink){tg.openTelegramLink(url);}else if(navigator.share){navigator.share({text}).catch(()=>{});}else{copyText(text);}});
+renderEditor();render();
+</script>
+</body>
+</html>
